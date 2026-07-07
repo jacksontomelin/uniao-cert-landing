@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>União CERT — Assine o documento do veículo pelo celular</title>
+<meta name="description" content="Despachante digital. A gente cuida da papelada dos veículos que a sua loja vende: procuração, transferência e documentos assinados pelo celular, com validade jurídica. Sem cartório.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  
+  --bg:#FFFFFF; --soft:#F2F7FC; --soft2:#E9F1FA; --white:#FFFFFF;
+  --ink:#0E1B34; --ink2:#59657F; --line:#E6EDF6;
+  --cyan:#00A8EA; --cyan-deep:#0783C2; --cyan-tint:#E2F4FD;
+  --navy:#0A1430; --green:#1FBE86; --green-deep:#0E8F63; --green-tint:#E4F8F0; --cyan-btn:#0092CF;
+  --shadow:0 30px 60px -34px rgba(14,27,52,.4);
+  --shadow-sm:0 14px 30px -18px rgba(14,27,52,.3);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.62;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Plus Jakarta Sans';font-weight:800;color:var(--ink);font-size:1.05rem}
+.brand img{width:40px;height:40px}
+.brand b{color:var(--cyan-deep)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:14px;color:var(--ink2);font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--cyan-btn);color:#fff !important;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;font-family:'Plus Jakarta Sans';box-shadow:0 10px 22px -12px rgba(0,146,207,.8)}
+.nav-cta:hover{background:var(--cyan-deep)}
+
+/* HERO */
+header{position:relative;padding:74px 0 66px;overflow:hidden;background:radial-gradient(1100px 620px at 78% -8%,var(--cyan-tint),transparent 60%)}
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;z-index:2}
+.chipnew{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);color:var(--ink);padding:8px 15px 8px 8px;border-radius:999px;font-size:12.5px;font-weight:700;font-family:'Plus Jakarta Sans';margin-bottom:24px}
+.chipnew .tg{background:var(--cyan-tint);color:var(--cyan-deep);padding:3px 9px;border-radius:999px;font-size:11px}
+h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:800;line-height:1.02;letter-spacing:-1.6px;color:var(--ink)}
+h1 span{color:var(--cyan-deep)}
+.sub{color:#333E5C;font-size:1.15rem;margin:22px 0 30px;max-width:500px}
+.sub b{color:var(--ink)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:15px;transition:transform .16s,box-shadow .2s,background .2s;cursor:pointer;border:none}
+.btn-primary{background:var(--cyan-btn);color:#fff;box-shadow:0 18px 34px -14px rgba(0,146,207,.85)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 24px 44px -14px rgba(0,168,234,.9)}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.avatars{display:flex;align-items:center;gap:12px;margin-top:26px}
+.av-stack{display:flex}
+.av-stack span{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-10px;background:linear-gradient(135deg,var(--cyan),var(--cyan-deep));display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px;font-family:'Plus Jakarta Sans'}
+.av-stack span:first-child{margin-left:0}
+.avatars small{color:var(--ink2);font-size:.9rem}
+.avatars small b{color:var(--ink)}
+
+/* PHONE MOCKUP */
+.hero-art{position:relative;display:flex;justify-content:center}
+.phone{position:relative;width:290px;height:600px;background:#0c1430;border-radius:44px;padding:12px;box-shadow:var(--shadow),0 0 0 2px #12203f inset;transform:rotate(-3deg);animation:sway 8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-12px)}}
+.notch{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:120px;height:22px;background:#0c1430;border-radius:0 0 16px 16px;z-index:5}
+.screen{width:100%;height:100%;background:var(--soft);border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+.app-top{background:#fff;padding:24px 18px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.app-top img{width:30px;height:30px}
+.app-top .tt{font-family:'Plus Jakarta Sans';font-weight:800;font-size:.92rem;color:var(--ink)}
+.app-top .tt small{display:block;font-weight:500;font-size:.68rem;color:var(--ink2)}
+.app-top .st{margin-left:auto;font-size:.62rem;background:var(--green-tint);color:var(--green-deep);padding:4px 8px;border-radius:999px;font-weight:700;font-family:'Plus Jakarta Sans'}
+.app-body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.mini .h{font-family:'Plus Jakarta Sans';font-weight:700;font-size:.82rem;color:var(--ink);display:flex;align-items:center;gap:7px}
+.mini .h .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.mini .l{font-size:.72rem;color:var(--ink2);margin-top:5px}
+.selfie{display:flex;align-items:center;gap:10px}
+.selfie .ph{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#cfe7fb,#a9d8f5);display:grid;place-items:center;flex-shrink:0}
+.selfie .ph svg{width:22px;height:22px;stroke:var(--cyan-deep);fill:none;stroke-width:1.8}
+.selfie .ck{margin-left:auto;color:var(--green-deep);font-size:.7rem;font-weight:700;font-family:'Plus Jakarta Sans';display:flex;align-items:center;gap:4px}
+.selfie .ck svg{width:14px;height:14px;stroke:var(--green-deep);fill:none;stroke-width:2.5}
+.sigpad{background:#fff;border:1px dashed #c6d3e6;border-radius:16px;height:92px;position:relative;display:grid;place-items:center;overflow:hidden}
+.sigpad svg{width:80%;height:60px}
+.sig-path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:520;stroke-dashoffset:520;animation:sign 5.5s ease-in-out infinite}
+@keyframes sign{0%{stroke-dashoffset:520}35%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:520}}
+.sigpad .cap{position:absolute;bottom:6px;font-size:.6rem;color:var(--ink2)}
+.app-btn{background:var(--cyan);color:#fff;border:none;border-radius:14px;padding:13px;font-family:'Plus Jakarta Sans';font-weight:800;font-size:.86rem;text-align:center;animation:btnstate 5.5s ease-in-out infinite}
+@keyframes btnstate{0%,40%{background:var(--cyan)}50%,100%{background:var(--green)}}
+.app-btn::before{content:"Assinar documento"}
+.app-succ{text-align:center;font-family:'Plus Jakarta Sans';font-weight:700;font-size:.72rem;color:var(--green-deep);display:flex;align-items:center;justify-content:center;gap:6px;opacity:0;animation:succ 5.5s ease-in-out infinite}
+.app-succ svg{width:15px;height:15px;stroke:var(--green-deep);fill:none;stroke-width:2.5}
+@keyframes succ{0%,48%{opacity:0;transform:translateY(4px)}58%,92%{opacity:1;transform:none}100%{opacity:0}}
+.float{position:absolute;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);border-radius:14px;padding:11px 14px;font-size:12px;font-weight:700;font-family:'Plus Jakarta Sans';display:flex;align-items:center;gap:8px;z-index:6}
+.float svg{width:16px;height:16px}
+.f1{top:8%;left:-14%;color:var(--ink)}.f1 svg{stroke:var(--green)}
+.f2{bottom:14%;right:-12%;color:var(--ink)}.f2 svg{stroke:var(--cyan-deep)}
+.f1{animation:sway 6s ease-in-out infinite}.f2{animation:sway 6s ease-in-out infinite;animation-delay:1s}
+
+/* TRUST */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+.trust-in{display:flex;flex-wrap:wrap;gap:14px 44px;justify-content:center;padding:18px 0}
+.trust-item{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13.5px;font-weight:500}
+.trust-item svg{width:18px;height:18px;stroke:var(--cyan-deep)}
+
+section{padding:86px 0;position:relative}
+.sec-head{max-width:640px;margin-bottom:50px}
+.sec-head.center{margin:0 auto 50px;text-align:center}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Plus Jakarta Sans';font-size:13px;font-weight:800;color:var(--cyan-deep);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.sec-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.sec-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;letter-spacing:-1px;color:var(--ink);line-height:1.08}
+.sec-head p{color:var(--ink2);margin-top:14px;font-size:1.05rem}
+
+/* STEPS (app) */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stepc{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:30px 26px;box-shadow:var(--shadow-sm);position:relative}
+.stepc .n{width:44px;height:44px;border-radius:13px;background:var(--cyan-deep);color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.1rem;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 10px 20px -10px rgba(7,131,194,.8)}
+.stepc h3{color:var(--ink);font-size:1.14rem;margin-bottom:8px}
+.stepc p{color:var(--ink2);font-size:.95rem}
+
+/* PAIN */
+.pain{background:var(--soft)}
+.pain-ui{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:stretch}
+.pain-opts{display:grid;gap:12px}
+.popt{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;cursor:pointer;transition:border-color .2s,transform .15s,box-shadow .2s;color:var(--ink);font-family:'Plus Jakarta Sans';font-weight:700;font-size:1rem;width:100%}
+.popt:hover{transform:translateX(4px);box-shadow:var(--shadow-sm)}
+.popt .pic{width:44px;height:44px;border-radius:12px;background:#FBEAE8;display:grid;place-items:center;flex-shrink:0;transition:background .2s}
+.popt .pic svg{width:22px;height:22px;stroke:#E5544B;fill:none;stroke-width:2}
+.popt.active{border-color:var(--cyan);box-shadow:0 0 0 3px var(--cyan-tint);animation:pulseRing 2.2s ease-in-out infinite}
+.popt.active .pic{background:var(--cyan-tint)}
+.popt.active .pic svg{stroke:var(--cyan-deep)}
+.pain-ans{background:linear-gradient(150deg,var(--cyan),var(--cyan-deep));color:#fff;border-radius:22px;padding:38px 36px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 26px 50px -26px rgba(0,168,234,.8)}
+.pain-ans .lab{font-family:'Plus Jakarta Sans';font-size:12px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,.85);text-transform:uppercase;margin-bottom:16px}
+.pain-ans h3{font-size:1.6rem;color:#fff;font-weight:800;letter-spacing:-.5px;margin-bottom:14px;line-height:1.12}
+.pain-ans p{color:rgba(255,255,255,.9);font-size:1.03rem;margin-bottom:22px}
+.pain-ans .sol{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-family:'Plus Jakarta Sans';font-size:.98rem;background:rgba(255,255,255,.15);padding:12px 16px;border-radius:12px}
+.pain-ans .sol svg{width:20px;height:20px;stroke:#fff}
+.pain-ans.flash{animation:flash .4s ease}
+@keyframes flash{0%{transform:scale(.99);opacity:.75}100%{transform:scale(1);opacity:1}}
+
+/* STATS */
+.stats{padding:58px 0;background:var(--navy);color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.stat{text-align:center;position:relative}
+.stat:not(:last-child)::after{content:"";position:absolute;right:-13px;top:15%;height:70%;width:1px;background:rgba(255,255,255,.12)}
+.stat .num{font-family:'Plus Jakarta Sans';font-weight:800;font-size:3rem;line-height:1;color:#fff;letter-spacing:-2px}
+.stat .num.cy{color:var(--cyan)}
+.stat .lbl{color:#9fb0d4;font-size:.92rem;margin-top:8px}
+
+/* CALC */
+.calc{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:48px 46px;box-shadow:var(--shadow)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+.calc h2{font-size:clamp(1.7rem,3vw,2.4rem);color:var(--ink);font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.calc h2 span{color:var(--cyan-deep)}
+.calc .cd{color:var(--ink2);margin:14px 0 28px}
+.slider-box label{display:flex;justify-content:space-between;align-items:baseline;color:var(--ink);font-family:'Plus Jakarta Sans';font-weight:700;margin-bottom:16px}
+.slider-box .big{font-size:2.1rem;color:var(--cyan-deep)}
+input[type=range]{width:100%;-webkit-appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--cyan) var(--pct,20%),var(--soft2) var(--pct,20%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--cyan);cursor:pointer;box-shadow:0 4px 14px rgba(0,168,234,.55);border:4px solid #fff}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--cyan);cursor:pointer;border:4px solid #fff}
+.calc-out{display:grid;gap:14px}
+.co{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:16px}
+.co .cv{font-family:'Plus Jakarta Sans';font-weight:800;font-size:2rem;color:var(--cyan-deep);min-width:96px;letter-spacing:-1px}
+.co .ct{color:var(--ink2);font-size:.94rem}
+.co .ct b{color:var(--ink);display:block;font-family:'Plus Jakarta Sans'}
+.calc-note{margin-top:18px;color:var(--ink2);font-size:.82rem}
+
+/* PAIN ALERT + PULSE */
+.pain-alert{max-width:700px;margin:0 auto 32px;background:#FBEAE8;border:1px solid #F2CBC6;border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:14px;color:var(--ink);font-size:1rem}
+.pain-alert .bd{width:13px;height:13px;border-radius:50%;background:#E5544B;flex-shrink:0;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(229,84,75,.55)}100%{box-shadow:0 0 0 13px rgba(229,84,75,0)}}
+.pain-alert b{color:#C0392B}
+@keyframes pulseRing{0%,100%{box-shadow:0 0 0 3px var(--cyan-tint)}50%{box-shadow:0 0 0 8px rgba(0,168,234,.10)}}
+.popt .arrow{margin-left:auto;opacity:0;transform:translateX(-6px);transition:.2s;color:var(--cyan-deep);font-weight:800}
+.popt:hover .arrow,.popt.active .arrow{opacity:1;transform:none}
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+.why:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.why .k{width:40px;height:40px;border-radius:12px;background:var(--cyan-tint);color:var(--cyan-deep);font-family:'Plus Jakarta Sans';font-weight:800;display:grid;place-items:center;margin-bottom:16px;font-size:.9rem}
+.why h3{color:var(--ink);font-size:1.1rem;margin-bottom:8px}
+.why p{color:var(--ink2);font-size:.95rem}
+@media(max-width:920px){.why-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr}}
+
+/* SERVICES */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 26px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9dcef}
+.card .ico{width:50px;height:50px;border-radius:14px;background:var(--cyan-tint);display:grid;place-items:center;margin-bottom:18px}
+.card .ico svg{width:24px;height:24px;stroke:var(--cyan-deep);fill:none;stroke-width:1.8}
+.card h3{font-size:1.16rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.card p{color:var(--ink2);font-size:.95rem}
+
+/* VEHICLES */
+.veic{background:var(--soft)}
+.veic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vitem{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 14px;text-align:center;transition:transform .2s,box-shadow .2s}
+.vitem:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+.vitem svg{width:38px;height:38px;stroke:var(--cyan-deep);fill:none;stroke-width:1.6;margin-bottom:12px}
+.vitem b{display:block;font-family:'Plus Jakarta Sans';font-weight:700;color:var(--ink);font-size:.98rem}
+
+/* GRUPO */
+.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bcard{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:30px 28px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.bcard .tag{font-family:'Plus Jakarta Sans';font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink2);margin-bottom:16px}
+.bmark{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.bmark img{width:54px;height:54px}
+.bmark .txt{font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.3rem;color:var(--ink);line-height:1}
+.bmark .txt b{color:var(--cyan-deep)}
+.bmark .txt b.lime{color:var(--ink)}
+.bcard.unicar::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#C9C915,transparent)}
+.bcard p{color:var(--ink2);font-size:.95rem}
+.badge-diamond{width:48px;height:48px;border-radius:14px;background:var(--cyan-tint);display:grid;place-items:center;flex-shrink:0}
+.badge-diamond .dmd{width:18px;height:18px;background:var(--cyan-deep);transform:rotate(45deg);border-radius:2px}
+.grupo-note{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:36px;color:var(--ink2);font-size:.96rem;flex-wrap:wrap;text-align:center}
+.grupo-note b{color:var(--ink)}
+.stat-pill{display:inline-flex;align-items:center;gap:9px;background:var(--cyan-tint);border:1px solid #bfe6f9;color:var(--cyan-deep);padding:8px 16px;border-radius:999px;font-weight:800;font-size:.9rem;font-family:'Plus Jakarta Sans'}
+.stat-pill .dmd{width:7px;height:7px;background:var(--cyan-deep);transform:rotate(45deg);border-radius:1px}
+
+/* LOJAS */
+.lojas{padding-bottom:90px;background:var(--soft)}
+.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mrow{display:flex;gap:14px;width:max-content;padding:8px 0}
+.mrow.a{animation:scrollL 46s linear infinite}
+.mrow.b{animation:scrollR 52s linear infinite}
+@keyframes scrollL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes scrollR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.chip{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 20px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:.95rem;color:var(--ink)}
+.chip-d{width:8px;height:8px;background:var(--cyan);transform:rotate(45deg);border-radius:1px;flex-shrink:0}
+.marquee:hover .mrow{animation-play-state:paused}
+.citychip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-family:'Plus Jakarta Sans';font-weight:700;font-size:.94rem;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.citychip:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.citychip .cd2{width:8px;height:8px;background:var(--cyan);transform:rotate(45deg);border-radius:1px}
+#operacao{background:#fff}
+.ops-panel{max-width:860px;margin:0 auto;background:linear-gradient(180deg,#0B1735,#0A1E46);border-radius:22px;padding:8px;box-shadow:0 40px 80px -40px rgba(10,20,48,.6);overflow:hidden}
+.ops-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;flex-wrap:wrap}
+.ops-title{font-family:'Plus Jakarta Sans';font-weight:700;color:#fff;font-size:.95rem;display:inline-flex;align-items:center;gap:9px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;animation:blink 1.4s ease-in-out infinite}
+.ops-badges{display:flex;gap:8px;flex-wrap:wrap}
+.ops-b{font-family:'Plus Jakarta Sans';font-weight:700;font-size:.72rem;padding:6px 11px;border-radius:999px;color:#bfe9d3;background:rgba(61,220,132,.14);border:1px solid rgba(61,220,132,.3)}
+.ops-b.on::before{content:"● ";color:#3ddc84}
+.ops-body{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;display:grid;grid-template-columns:220px 1fr;gap:18px}
+.ops-stats{display:flex;flex-direction:column;gap:12px}
+.ops-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px 16px}
+.ops-stat .ov{font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.8rem;color:#fff;line-height:1}
+.ops-stat .ol{color:#9fb0d4;font-size:.82rem;margin-top:4px}
+.ops-feed{display:flex;flex-direction:column;gap:9px;min-height:230px}
+.ops-item{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:11px 14px;animation:opsin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes opsin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.ops-item .ok{width:22px;height:22px;border-radius:50%;background:rgba(61,220,132,.16);display:grid;place-items:center;flex-shrink:0}
+.ops-item .ok svg{width:13px;height:13px;stroke:#3ddc84;fill:none;stroke-width:3}
+.ops-item .txt{flex:1;min-width:0}
+.ops-item .txt b{color:#fff;font-family:'Plus Jakarta Sans';font-weight:600;font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ops-item .txt small{color:#8ea3cf;font-size:.76rem}
+.ops-item .tm{color:#7ea0ff;font-size:.74rem;font-weight:700;font-family:'Plus Jakarta Sans';white-space:nowrap}
+@media(max-width:640px){.ops-body{grid-template-columns:1fr}.ops-stats{flex-direction:row}.ops-stat{flex:1}.ops-stat .ov{font-size:1.4rem}}
+#operacao{background:#fff}
+.map-panel{max-width:900px;margin:0 auto;background:linear-gradient(180deg,#0B1735,#0A1E46);border-radius:22px;padding:8px;box-shadow:0 40px 80px -40px rgba(10,20,48,.6);overflow:hidden}
+.map-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;flex-wrap:wrap}
+.map-body{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.map-canvas{position:relative;aspect-ratio:1000/700;background:radial-gradient(120% 100% at 60% 45%,rgba(0,168,234,.10),transparent 62%);border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.map-canvas::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:24px 24px}
+.sc-svg{position:absolute;inset:0;width:100%;height:100%}
+.sc-svg path{fill:rgba(0,168,234,.08);stroke:rgba(90,190,255,.55);stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 5px rgba(0,168,234,.35))}
+.map-coast{display:none}
+.mpin{position:absolute;width:11px;height:11px;transform:translate(-50%,-50%);border-radius:50%;background:#7ea0ff;box-shadow:0 0 8px rgba(126,160,255,.7);z-index:2}
+.mpin.dim{width:7px;height:7px;background:rgba(126,160,255,.55);box-shadow:0 0 6px rgba(126,160,255,.4);z-index:1}
+.mpin i{position:absolute;inset:0;border-radius:50%}
+.mpin.hub{width:15px;height:15px;background:#3ddc84;box-shadow:0 0 14px rgba(61,220,132,.9);z-index:3}
+.mpin.hub i{animation:ping 2s ease-out infinite}
+.mpin.flash{background:#00d0ff;box-shadow:0 0 20px #00d0ff}
+.mpin.flash i{animation:ping .9s ease-out}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,208,255,.5)}100%{box-shadow:0 0 0 24px rgba(0,208,255,0)}}
+.mlabel{position:absolute;transform:translate(-50%,0);color:#c3d2f2;font-family:'Plus Jakarta Sans';font-weight:600;font-size:.62rem;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none;z-index:2}
+.map-side{display:flex;flex-direction:row;gap:12px;align-items:stretch;flex-wrap:wrap}
+.map-count{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.map-count b{font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.7rem;color:#fff;line-height:1}
+.map-count span{color:#9fb0d4;font-size:.8rem;max-width:120px;line-height:1.15}
+.map-live{flex:1 1 220px;background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.22);border-radius:12px;padding:12px 14px;min-height:0;display:flex;align-items:center;gap:10px}
+.map-live .ml-ph{color:#8ea3cf;font-size:.85rem}
+.map-live .ok{width:22px;height:22px;border-radius:50%;background:rgba(61,220,132,.18);display:grid;place-items:center;flex-shrink:0}
+.map-live .ok svg{width:13px;height:13px;stroke:#3ddc84;fill:none;stroke-width:3}
+.map-live b{color:#fff;font-family:'Plus Jakarta Sans';font-weight:600;font-size:.88rem;display:block;line-height:1.2}
+.map-live small{color:#9fb0d4;font-size:.76rem}
+.map-foot{flex:1 1 100%;color:#8ea3cf;font-size:.8rem;text-align:center;margin-top:2px}
+@media(max-width:640px){.map-count,.map-live{flex:1 1 100%}.mlabel{font-size:.55rem}}
+@media(prefers-reduced-motion:reduce){.mpin.hub i,.mpin.flash i{animation:none!important}}
+.logo-carousel{overflow:hidden;position:relative}
+.lc-track{display:flex;gap:14px;width:max-content;padding:6px 2px;will-change:transform;transform:translateZ(0);backface-visibility:hidden}
+.lc-track.a{animation:scrollL 28s linear infinite}
+.lc-track.b{animation:scrollR 34s linear infinite}
+.logo-carousel:hover .lc-track{animation-play-state:paused}
+.lc-card{flex:0 0 160px;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px;box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .2s,box-shadow .2s;min-width:0}
+.lc-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.lc-card img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .25s;backface-visibility:hidden}
+.lc-card:hover img{transform:scale(1.06)}
+@media(max-width:560px){.lc-card{flex:0 0 132px}}
+.logo-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;max-width:1040px;margin:0 auto}
+.logo-tile{aspect-ratio:4/3;background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:14px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s;min-width:0;overflow:hidden}
+.logo-tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.logo-tile.has-logo{padding:7px;border-color:rgba(0,0,0,.08)}
+.logo-tile.fill{padding:0;overflow:hidden}
+.logo-tile.fill img{width:100%;height:100%;object-fit:cover}
+.logo-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .25s}
+.logo-tile:hover img{transform:scale(1.06)}
+.logo-name{font-family:'Plus Jakarta Sans';font-weight:700;font-size:.82rem;color:var(--ink2);text-align:center;line-height:1.25;letter-spacing:.2px}
+@media(max-width:560px){.logo-wall{grid-template-columns:repeat(2,1fr)}}
+.cities-wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:0 auto}
+.cities-note{text-align:center;color:var(--ink2);margin-top:26px;font-size:.98rem}
+.cities-note b{color:var(--cyan-deep)}
+
+/* TECH */
+.tech{background:var(--navy);overflow:hidden}
+.uc{position:relative;overflow:hidden}
+.uc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center;position:relative;z-index:2}
+.uc .sec-tag{color:var(--cyan)}
+.uc h2{font-size:clamp(1.8rem,3.2vw,2.6rem);color:#fff;font-weight:800;letter-spacing:-.8px;line-height:1.1}
+.uc h2 span{color:var(--cyan)}
+.uc p{color:#aebada;margin:16px 0 28px;max-width:460px}
+.uc-feats{display:flex;flex-direction:column;gap:14px}
+.uc-feat{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 20px}
+.uc-feat svg{width:22px;height:22px;stroke:var(--cyan);flex-shrink:0;margin-top:2px}
+.uc-feat b{color:#fff;font-weight:700;font-size:1rem;font-family:'Plus Jakarta Sans'}
+.uc-feat small{color:#9fabcc;font-size:.88rem;display:block}
+.uc-glow{position:absolute;top:-140px;right:-90px;width:440px;height:440px;background:radial-gradient(circle,rgba(0,168,234,.22),transparent 62%)}
+
+/* FAQ */
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:'Plus Jakarta Sans';font-weight:700;color:var(--ink);font-size:1.02rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .plus{width:24px;height:24px;flex-shrink:0;position:relative;transition:transform .25s}
+.faq summary .plus::before,.faq summary .plus::after{content:"";position:absolute;background:var(--cyan-deep);border-radius:2px}
+.faq summary .plus::before{top:11px;left:3px;width:18px;height:2px}
+.faq summary .plus::after{top:3px;left:11px;width:2px;height:18px;transition:opacity .25s}
+.faq[open] summary .plus::after{opacity:0}
+.faq[open] summary .plus{transform:rotate(180deg)}
+.faq .ans{padding:0 24px 20px;color:var(--ink2);font-size:.97rem}
+
+/* FINAL */
+.final{background:linear-gradient(150deg,var(--cyan),var(--cyan-deep));color:#fff;text-align:center;position:relative;overflow:hidden}
+.final h2{font-size:clamp(2.1rem,4.2vw,3.1rem);font-weight:800;letter-spacing:-1.2px;margin-bottom:16px;color:#fff}
+.final p{color:rgba(255,255,255,.92);max-width:560px;margin:0 auto 30px;font-size:1.08rem}
+.final .cta-row{justify-content:center}
+
+footer{background:var(--navy);color:#aebada;padding:54px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:38px}
+.foot-brand img{width:100px;margin-bottom:14px}
+.foot-brand p{color:#93a1c6;font-size:.92rem;max-width:300px}
+.foot-col h4{color:#fff;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;font-family:'Plus Jakarta Sans'}
+.foot-col a{display:flex;align-items:center;gap:9px;color:#93a1c6;font-size:.94rem;margin-bottom:12px;transition:color .2s}
+.foot-col a:hover{color:var(--cyan)}
+.foot-col svg{width:16px;height:16px;stroke:var(--cyan)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:#7f8db3;font-size:.85rem}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+
+@media(max-width:920px){
+  .hero{grid-template-columns:1fr;gap:40px;text-align:center}
+  .chipnew,.cta-row,.avatars{justify-content:center}
+  .sub{margin-left:auto;margin-right:auto}
+  .hero-art{order:-1}
+  .pain-ui,.calc-grid,.uc-grid,.foot-grid,.cmp-grid{grid-template-columns:1fr;gap:22px}
+  .steps{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat::after{display:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .veic-grid{grid-template-columns:repeat(3,1fr)}
+  .nav-links{display:none}
+}
+@media(max-width:560px){
+  .grid,.stats-grid,.brands{grid-template-columns:1fr}
+  .veic-grid{grid-template-columns:1fr 1fr}
+  .calc,.uc,.pain-ans{padding:32px 24px}
+  section{padding:60px 0}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column}
+  .float{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.sig-path{stroke-dashoffset:0}.app-succ{opacity:1}.mrow.a{animation:scrollL 34s linear infinite!important}.mrow.b{animation:scrollR 40s linear infinite!important}.df-row.a{animation:scrollL 22s linear infinite!important}.df-row.b{animation:scrollL 30s linear infinite!important}.lc-track.a{animation:scrollL 28s linear infinite!important}.lc-track.b{animation:scrollR 34s linear infinite!important}}
+.docflow{position:relative;background:linear-gradient(120deg,#0a63b4,#00a8ea 58%,#22b8e6);color:#fff;padding:28px 0;overflow:hidden;box-shadow:inset 0 12px 24px -16px rgba(0,0,0,.4)}
+#documento{background:#fff}
+.doc-show{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.doc-show-text h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--ink);font-weight:800;letter-spacing:-.6px;line-height:1.1;margin:14px 0 14px}
+.doc-show-text p{color:var(--ink2);font-size:1.02rem;margin-bottom:20px}
+.doc-points{list-style:none;display:flex;flex-direction:column;gap:11px}
+.doc-points li{display:flex;align-items:center;gap:11px;color:var(--ink);font-family:'Plus Jakarta Sans';font-weight:600;font-size:.98rem}
+.doc-points li svg{width:20px;height:20px;stroke:#0e9f6e;fill:none;stroke-width:2.6;flex-shrink:0}
+.doc-show-paper{position:relative;display:flex;justify-content:center;perspective:1200px}
+.doc-paper{width:min(350px,82%);background:#fff;border-radius:12px;box-shadow:0 44px 90px -34px rgba(20,40,110,.45);overflow:hidden;transform:rotate(-3deg);transition:transform .5s cubic-bezier(.2,.7,.2,1);border:1px solid var(--line)}
+.doc-paper:hover{transform:rotate(0)}
+.doc-paper .atpve-doc{width:100%;height:auto;display:block}
+.doc-stamp{position:absolute;top:8%;right:4%;background:#0e9f6e;color:#fff;font-family:'Plus Jakarta Sans';font-weight:800;font-size:.82rem;padding:8px 15px;border-radius:999px;transform:rotate(7deg);box-shadow:0 12px 26px -8px rgba(14,159,110,.65);display:inline-flex;align-items:center;gap:7px}
+.doc-stamp svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:3}
+.rv.in .doc-stamp{animation:stampin .55s .35s both}
+@keyframes stampin{from{opacity:0;transform:rotate(7deg) scale(1.5)}to{opacity:1;transform:rotate(7deg) scale(1)}}
+@media(max-width:860px){.doc-show{grid-template-columns:1fr;gap:26px;text-align:center}.doc-show-paper{order:-1}.doc-points{align-items:center}}
+.docflow>.wrap,.docflow>.df-marquee{position:relative;z-index:1}
+.df-head{text-align:center;margin-bottom:16px}
+.df-head .t{font-family:'Plus Jakarta Sans';font-weight:800;font-size:1.06rem;display:inline-flex;align-items:center;gap:9px}
+.df-head .t .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84;animation:blink 1.5s ease-in-out infinite}
+.df-head .s{color:rgba(255,255,255,.9);font-size:.86rem;margin-top:4px}
+.df-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.df-row{display:flex;gap:12px;width:max-content;padding:5px 0}
+.df-row.a{animation:scrollL 22s linear infinite}
+.df-row.b{animation:scrollL 30s linear infinite}
+.df-marquee:hover .df-row{animation-play-state:paused}
+.dchip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:9px 16px;font-family:'Plus Jakarta Sans';font-weight:600;font-size:.85rem;color:#fff}
+.dchip svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.8;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.resumo{background:var(--navy);color:#fff}
+.resumo-in{display:flex;align-items:center;gap:18px;padding:22px 0;justify-content:center;flex-wrap:wrap;text-align:center}
+.rz-tag{font-family:'Plus Jakarta Sans';font-weight:800;font-size:11px;letter-spacing:1.5px;background:var(--cyan);color:#04263a;padding:6px 12px;border-radius:999px;flex-shrink:0}
+.resumo-in p{font-size:1.06rem;color:#e7eefb;max-width:780px}
+.resumo-in p b{color:#fff}
+/* HERO ESCURO (leitura garantida em qualquer tela/modo) */
+header{background:radial-gradient(1000px 640px at 82% -12%,rgba(0,168,234,.30),transparent 58%),linear-gradient(165deg,#0B1735,#0A1E46) !important}
+header .sec-tag{color:#67cbf6}
+header .sec-tag .dot{background:#67cbf6}
+header h1{color:#ffffff}
+header h1 span{color:#5fd0f7}
+header .sub{color:#d2dcf1}
+header .sub b{color:#ffffff}
+header .avatars small{color:#c3cfe8}
+header .avatars small b{color:#ffffff}
+header .phone{box-shadow:0 34px 70px -22px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06),0 0 0 2px #12203f inset}
+/* MAIS ANIMAÇÕES */
+.rv{transform:translateY(26px) scale(.985)}
+.card .ico,.stepc .n,.seccard .ic{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ico,.stepc:hover .n{transform:scale(1.1) rotate(-3deg)}
+.vitem svg{transition:transform .3s}
+.vitem:hover svg{transform:translateY(-3px) scale(1.12)}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-130%}80%,100%{left:180%}}
+.sec-tag .dot{animation:dotpulse 2s ease-in-out infinite}
+@keyframes dotpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,168,234,.5)}50%{box-shadow:0 0 0 6px rgba(0,168,234,0)}}
+.float{animation:floaty 5s ease-in-out infinite}
+.float.f2{animation-delay:1.2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.chip{transition:transform .2s,box-shadow .2s}
+.chip:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm)}
+.popt{transition:transform .18s,box-shadow .2s,border-color .2s,background .2s}
+.stat .num{transition:transform .3s}
+.stats:hover .num{transform:scale(1.04)}
+.brand img{transition:transform .5s}
+.brand:hover img{transform:rotate(8deg)}
+@media(prefers-reduced-motion:reduce){.btn-primary::after,.float,.sec-tag .dot{animation:none!important}.rv{transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand"><img src="img/logo.png" alt="União CERT"><span>UNIÃO<b>CERT</b></span></div>
+    <div class="nav-links">
+      <a href="#como">Como funciona</a>
+      <a href="#dores">Suas dores</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#lojas">Lojas</a>
+      <a href="https://instagram.com/uniaocert" target="_blank" rel="noopener" class="nav-cta">Falar agora</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap hero">
+    <div class="rv in">
+      <div class="sec-tag"><span class="dot"></span> Pra loja de carros e repassador</div>
+      <h1>Toda a papelada do carro que você vende, <span>resolvida</span>.</h1>
+      <p class="sub">A gente cuida de <b>toda a papelada</b> da sua loja: procuração, ATPV-e (intenção de venda), comunicado de venda, licenciamento e os documentos do veículo. O seu cliente assina tudo pelo celular, com validade jurídica. Você não vai ao cartório e o carro sai vendido na hora.</p>
+      <div class="cta-row">
+        <a href="https://instagram.com/uniaocert" target="_blank" rel="noopener" class="btn btn-primary">Quero agilizar minha loja
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#como" class="btn btn-ghost">Ver como funciona</a>
+      </div>
+      <div class="avatars">
+        <div class="av-stack"><span>WF</span><span>TJ</span><span>MC</span><span>+</span></div>
+        <small><b>+800 lojas</b> já assinam com a gente</small>
+      </div>
+    </div>
+    <div class="hero-art rv in">
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="app-top">
+            <img src="img/logo.png" alt="">
+            <div class="tt">União CERT<small>Assinatura digital</small></div>
+            <div class="st">● Online</div>
+          </div>
+          <div class="app-body">
+            <div class="mini">
+              <div class="h"><span class="dot"></span> Procuração de compra e venda</div>
+              <div class="l">VW Taos Highline · Placa ABC1D23</div>
+              <div class="l">Comprador: João P. · Vendedor: WF Car</div>
+            </div>
+            <div class="mini selfie">
+              <div class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0116 0" stroke-linecap="round"/></svg></div>
+              <div><div class="h" style="font-size:.78rem">Selfie de confirmação</div><div class="l">Identidade verificada</div></div>
+              <div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>OK</div>
+            </div>
+            <div class="sigpad">
+              <svg viewBox="0 0 200 60" preserveAspectRatio="xMidYMid meet"><path class="sig-path" d="M8 42 C 26 8, 40 8, 46 34 S 66 58, 78 30 C 86 14, 96 46, 112 34 C 128 22, 132 44, 150 30 C 164 20, 178 30, 192 24"/></svg>
+              <span class="cap">Assine com o dedo</span>
+            </div>
+            <div class="app-btn"></div>
+            <div class="app-succ"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Assinado com validade jurídica</div>
+          </div>
+        </div>
+      </div>
+      <div class="float f1"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> ICP-Brasil</div>
+      <div class="float f2"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg> Pronto em 2 min</div>
+    </div>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap trust-in">
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg> Assinatura ICP-Brasil</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16" stroke-linecap="round"/></svg> Integrado aos DETRANs do Brasil</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg> No mesmo dia</div>
+    <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.5"/></svg> Blumenau e região</div>
+  </div>
+</div>
+
+<div class="resumo">
+  <div class="wrap resumo-in">
+    <span class="rz-tag">EM RESUMO</span>
+    <p>A União CERT cuida de <b>toda a documentação</b> dos veículos que a sua loja vende, do pedido ao documento assinado, com o cliente assinando pelo celular, sem você sair do balcão.</p>
+  </div>
+</div>
+
+<div class="docflow">
+  <div class="wrap df-head">
+    <span class="t"><span class="dot"></span> Documentos saindo o tempo todo</span>
+    <div class="s">Procuração, ATPV-e, comunicado de venda, licenciamento e mais, rodando pras nossas lojas agora.</div>
+  </div>
+  <div class="df-marquee"><div class="df-row a"><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Procuração assinada</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>ATPV-e (intenção de venda)</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Comunicado de venda</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Licenciamento em dia</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Débitos consultados</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>RENAJUD verificado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Certidão de execução</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Termo de consentimento</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>2ª via CRLV-e</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Gravame consultado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Restrições checadas</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Procuração assinada</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>ATPV-e (intenção de venda)</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Comunicado de venda</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Licenciamento em dia</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Débitos consultados</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>RENAJUD verificado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Certidão de execução</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Termo de consentimento</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>2ª via CRLV-e</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Gravame consultado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Restrições checadas</span></div></div>
+  <div class="df-marquee" style="margin-top:10px"><div class="df-row b"><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Restrições checadas</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Gravame consultado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>2ª via CRLV-e</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Termo de consentimento</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Certidão de execução</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>RENAJUD verificado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Débitos consultados</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Licenciamento em dia</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Comunicado de venda</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>ATPV-e (intenção de venda)</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Procuração assinada</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Restrições checadas</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Gravame consultado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>2ª via CRLV-e</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Termo de consentimento</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Certidão de execução</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>RENAJUD verificado</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Débitos consultados</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Licenciamento em dia</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Comunicado de venda</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>ATPV-e (intenção de venda)</span><span class="dchip"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg>Procuração assinada</span></div></div>
+</div>
+
+<section id="como" style="background:var(--soft2)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot"></span> Como funciona</div>
+      <h2>Do pedido à assinatura, em 3 toques.</h2>
+      <p>Sem instalar nada complicado. O cliente recebe um link e resolve pelo navegador do celular.</p>
+    </div>
+    <div class="steps">
+      <div class="stepc rv"><div class="n">1</div><h3>Você solicita</h3><p>Manda os dados do veículo pelo WhatsApp ou pelo sistema. A gente monta o documento.</p></div>
+      <div class="stepc rv d1"><div class="n">2</div><h3>Cliente assina</h3><p>Ele abre o link, tira uma selfie, confere e assina na tela do próprio celular.</p></div>
+      <div class="stepc rv d2"><div class="n">3</div><h3>Documento pronto</h3><p>Sai assinado, com comprovação e validade jurídica, na hora, direto pro celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="documento">
+  <div class="wrap">
+    <div class="doc-show">
+      <div class="doc-show-text rv">
+        <div class="sec-tag"><span class="dot"></span> O documento</div>
+        <h2>É esse o ATPV-e que sai pro seu cliente.</h2>
+        <p>Autorização de transferência (intenção de venda) no padrão gov.br, com QR de autenticação e assinatura de validade jurídica. Pronto em minutos, sem cartório.</p>
+        <ul class="doc-points">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> QR de autenticação oficial</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Assinatura ICP-Brasil com validade jurídica</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Emitido na hora, direto pro celular do cliente</li>
+        </ul>
+      </div>
+      <div class="doc-show-paper rv d1">
+        <div class="doc-paper"><svg class="atpve-doc" viewBox="0 0 420 560" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="560" fill="#ffffff"/><text x="20" y="24" font-family="Arial" font-size="8" font-weight="bold" fill="#1a2340">REPÚBLICA FEDERATIVA DO BRASIL</text><text x="20" y="35" font-family="Arial" font-size="6" fill="#8a93a8">Autorização para Transferência de Propriedade de Veículo · Digital</text><text x="362" y="24" font-family="Arial" font-size="13" font-weight="bold" fill="#0f3f8f">gov.br</text><rect x="20" y="46" width="58" height="58" rx="4" fill="#0b1533"/><g fill="#eef3ff"><rect x="24.0" y="50.0" width="5.4" height="5.4"/><rect x="24.0" y="56.2" width="5.4" height="5.4"/><rect x="24.0" y="62.5" width="5.4" height="5.4"/><rect x="24.0" y="68.8" width="5.4" height="5.4"/><rect x="24.0" y="75.0" width="5.4" height="5.4"/><rect x="24.0" y="81.2" width="5.4" height="5.4"/><rect x="24.0" y="93.8" width="5.4" height="5.4"/><rect x="30.2" y="50.0" width="5.4" height="5.4"/><rect x="30.2" y="56.2" width="5.4" height="5.4"/><rect x="30.2" y="62.5" width="5.4" height="5.4"/><rect x="30.2" y="75.0" width="5.4" height="5.4"/><rect x="30.2" y="87.5" width="5.4" height="5.4"/><rect x="30.2" y="93.8" width="5.4" height="5.4"/><rect x="36.5" y="68.8" width="5.4" height="5.4"/><rect x="36.5" y="75.0" width="5.4" height="5.4"/><rect x="36.5" y="87.5" width="5.4" height="5.4"/><rect x="42.8" y="50.0" width="5.4" height="5.4"/><rect x="42.8" y="68.8" width="5.4" height="5.4"/><rect x="42.8" y="87.5" width="5.4" height="5.4"/><rect x="42.8" y="93.8" width="5.4" height="5.4"/><rect x="49.0" y="56.2" width="5.4" height="5.4"/><rect x="49.0" y="62.5" width="5.4" height="5.4"/><rect x="49.0" y="68.8" width="5.4" height="5.4"/><rect x="49.0" y="81.2" width="5.4" height="5.4"/><rect x="49.0" y="87.5" width="5.4" height="5.4"/><rect x="49.0" y="93.8" width="5.4" height="5.4"/><rect x="55.2" y="50.0" width="5.4" height="5.4"/><rect x="55.2" y="93.8" width="5.4" height="5.4"/><rect x="61.5" y="56.2" width="5.4" height="5.4"/><rect x="61.5" y="75.0" width="5.4" height="5.4"/><rect x="61.5" y="81.2" width="5.4" height="5.4"/><rect x="61.5" y="93.8" width="5.4" height="5.4"/><rect x="67.8" y="50.0" width="5.4" height="5.4"/><rect x="67.8" y="62.5" width="5.4" height="5.4"/><rect x="67.8" y="75.0" width="5.4" height="5.4"/><rect x="67.8" y="81.2" width="5.4" height="5.4"/><rect x="67.8" y="93.8" width="5.4" height="5.4"/></g><text x="92" y="58" font-family="Arial" font-size="7" font-weight="bold" fill="#0f3f8f">IDENTIFICAÇÃO DO VEÍCULO</text><text x="92" y="72" font-family="Arial" font-size="6" fill="#8a93a8">PLACA</text><text x="92" y="83" font-family="Arial" font-size="8" font-weight="bold" fill="#1a2340">ABC1D23</text><text x="260" y="72" font-family="Arial" font-size="6" fill="#8a93a8">RENAVAM</text><text x="260" y="83" font-family="Arial" font-size="8" font-weight="bold" fill="#1a2340">00•••••902</text><text x="92" y="98" font-family="Arial" font-size="6" fill="#8a93a8">MARCA / MODELO</text><text x="92" y="109" font-family="Arial" font-size="8" font-weight="bold" fill="#1a2340">VW / GOL 1.0</text><text x="260" y="98" font-family="Arial" font-size="6" fill="#8a93a8">ANO FAB / MODELO</text><text x="260" y="109" font-family="Arial" font-size="8" font-weight="bold" fill="#1a2340">2020 / 2021</text><text x="92" y="124" font-family="Arial" font-size="6" fill="#8a93a8">COR</text><text x="92" y="135" font-family="Arial" font-size="8" font-weight="bold" fill="#1a2340">PRATA</text><text x="260" y="124" font-family="Arial" font-size="6" fill="#8a93a8">CHASSI</text><text x="260" y="135" font-family="Arial" font-size="8" font-weight="bold" fill="#1a2340">9BW•••••••••4035</text><rect x="20" y="150" width="380" height="1" fill="#e6ebf5"/><text x="20" y="166" font-family="Arial" font-size="6" fill="#8a93a8">VALOR DECLARADO NA VENDA</text><text x="20" y="178" font-family="Arial" font-size="11" font-weight="bold" fill="#0f3f8f">R$ 45.000,00</text><rect x="20" y="192" width="380" height="1" fill="#e6ebf5"/><text x="20" y="208" font-family="Arial" font-size="7" font-weight="bold" fill="#0f3f8f">IDENTIFICAÇÃO DO VENDEDOR</text><text x="20" y="222" font-family="Arial" font-size="6" fill="#8a93a8">NOME</text><rect x="20" y="228" width="150" height="4" rx="2" fill="#d4dbea"/><text x="200" y="222" font-family="Arial" font-size="6" fill="#8a93a8">CPF / CNPJ</text><rect x="200" y="228" width="90" height="4" rx="2" fill="#d4dbea"/><text x="20" y="244" font-family="Arial" font-size="6" fill="#8a93a8">MUNICÍPIO / UF</text><rect x="20" y="250" width="120" height="4" rx="2" fill="#d4dbea"/><text x="200" y="244" font-family="Arial" font-size="6" fill="#8a93a8">E-MAIL</text><rect x="200" y="250" width="110" height="4" rx="2" fill="#d4dbea"/><rect x="20" y="268" width="380" height="1" fill="#e6ebf5"/><text x="20" y="284" font-family="Arial" font-size="7" font-weight="bold" fill="#0f3f8f">IDENTIFICAÇÃO DO COMPRADOR</text><text x="20" y="298" font-family="Arial" font-size="6" fill="#8a93a8">NOME</text><rect x="20" y="304" width="150" height="4" rx="2" fill="#d4dbea"/><text x="200" y="298" font-family="Arial" font-size="6" fill="#8a93a8">CPF / CNPJ</text><rect x="200" y="304" width="90" height="4" rx="2" fill="#d4dbea"/><text x="20" y="320" font-family="Arial" font-size="6" fill="#8a93a8">ENDEREÇO</text><rect x="20" y="326" width="180" height="4" rx="2" fill="#d4dbea"/><text x="20" y="342" font-family="Arial" font-size="6" fill="#8a93a8">MUNICÍPIO / UF</text><rect x="20" y="348" width="120" height="4" rx="2" fill="#d4dbea"/><rect x="20" y="366" width="380" height="1" fill="#e6ebf5"/><text x="20" y="382" font-family="Arial" font-size="7" font-weight="bold" fill="#0f3f8f">AUTENTICAÇÃO DAS ASSINATURAS</text><rect x="20" y="392" width="180" height="96" rx="6" fill="#f4f7fc" stroke="#e0e7f2"/><circle cx="46" cy="420" r="13" fill="#e3f8ef"/><path d="M40 420 l4 4 l7 -8" stroke="#0e9f6e" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="417" font-family="Arial" font-size="9" font-weight="bold" fill="#0e9f6e">Assinado</text><text x="66" y="429" font-family="Arial" font-size="6" fill="#8a93a8">validade jurídica · ICP-Brasil</text><rect x="36" y="452" width="110" height="4" rx="2" fill="#d4dbea"/><rect x="36" y="464" width="140" height="4" rx="2" fill="#d4dbea"/><rect x="216" y="392" width="180" height="96" rx="6" fill="#f4f7fc" stroke="#e0e7f2"/><circle cx="242" cy="420" r="13" fill="#e3f8ef"/><path d="M236 420 l4 4 l7 -8" stroke="#0e9f6e" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="262" y="417" font-family="Arial" font-size="9" font-weight="bold" fill="#0e9f6e">Assinado</text><text x="262" y="429" font-family="Arial" font-size="6" fill="#8a93a8">validade jurídica · ICP-Brasil</text><rect x="232" y="452" width="110" height="4" rx="2" fill="#d4dbea"/><rect x="232" y="464" width="140" height="4" rx="2" fill="#d4dbea"/><text x="400" y="546" font-family="Arial" font-size="6" fill="#a4adbf" text-anchor="end">Versão do layout: 2.0</text></svg></div>
+        <span class="doc-stamp"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg> Assinado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="operacao">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot"></span> Cobertura ao vivo</div>
+      <h2>Pioneiros em documento digital de veículo, em toda a Santa Catarina.</h2>
+      <p>A gente domina assinatura digital com validade jurídica e atende o estado inteiro. Cada pino é um documento saindo agora, de norte a sul de SC.</p>
+    </div>
+    <div class="map-panel rv">
+      <div class="map-head">
+        <span class="ops-title"><span class="live-dot"></span> Santa Catarina · cobertura estadual ao vivo</span>
+        
+      </div>
+      <div class="map-body">
+        <div class="map-canvas" id="mapCanvas"><svg class="sc-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet"><path d="M949.9,3.5 L955.7,5.0 L967.3,44.2 L964.5,76.3 L941.1,157.1 L957.5,173.3 L951.2,209.3 L961.2,220.1 L953.7,235.9 L972.9,238.1 L974.4,254.9 L966.9,252.8 L960.8,280.0 L968.0,287.0 L954.8,302.6 L990.7,298.9 L987.8,326.9 L984.1,345.1 L978.4,372.2 L961.8,389.8 L956.1,404.0 L952.8,434.9 L948.1,449.3 L947.5,469.5 L926.9,512.8 L922.7,535.1 L883.5,562.5 L747.0,695.1 L735.2,686.5 L726.3,677.2 L703.8,672.7 L680.6,685.3 L686.0,693.4 L675.5,689.1 L670.9,678.7 L676.7,669.0 L683.4,672.9 L686.1,659.9 L694.8,664.6 L700.9,654.8 L707.2,648.1 L706.2,641.4 L709.7,631.7 L708.4,616.4 L710.1,587.4 L714.6,575.1 L720.7,575.2 L729.7,568.6 L735.2,556.1 L750.0,549.8 L749.6,535.0 L741.8,517.6 L729.3,521.2 L720.7,515.7 L699.9,515.5 L679.2,515.1 L667.7,514.4 L646.9,514.1 L622.9,510.5 L592.4,500.0 L563.6,472.6 L549.1,445.8 L537.2,425.4 L514.3,412.3 L494.9,386.8 L468.0,366.8 L450.2,346.4 L428.3,330.5 L404.9,327.8 L391.4,313.7 L372.3,324.5 L357.2,322.5 L346.7,303.2 L331.6,289.9 L313.5,277.7 L291.5,278.3 L280.6,280.8 L262.6,275.5 L244.3,269.8 L209.6,273.5 L191.6,257.4 L164.3,251.5 L152.1,242.7 L139.5,247.6 L110.6,250.6 L96.0,239.6 L67.9,246.9 L52.6,251.5 L29.3,248.4 L1.5,245.3 L11.1,236.2 L11.1,225.5 L21.8,212.0 L29.8,197.3 L27.1,181.5 L19.6,168.5 L19.1,153.3 L18.8,143.4 L20.9,125.0 L20.5,119.1 L23.4,106.8 L24.8,93.4 L29.8,76.0 L41.4,62.4 L52.9,69.3 L67.9,69.7 L83.2,60.4 L91.3,60.7 L101.7,61.0 L107.4,70.5 L119.6,80.1 L128.2,83.8 L137.8,89.2 L149.8,83.8 L164.3,83.7 L180.4,79.9 L192.7,81.1 L204.0,82.7 L219.3,88.6 L230.3,93.3 L240.1,91.9 L254.5,99.4 L266.6,99.9 L275.5,100.2 L287.2,102.8 L298.1,103.7 L315.0,107.3 L318.8,114.3 L325.8,118.7 L333.4,125.8 L344.9,126.6 L360.1,132.3 L374.3,130.7 L419.9,131.1 L428.8,137.5 L446.0,153.1 L451.0,144.8 L456.4,143.0 L462.0,144.1 L467.3,140.7 L473.7,138.5 L476.8,131.2 L477.0,122.6 L469.3,114.8 L470.1,110.3 L470.4,105.9 L463.5,96.2 L467.4,91.9 L471.0,87.0 L471.0,79.2 L479.2,71.8 L487.9,69.1 L495.5,66.7 L499.5,63.6 L505.4,58.6 L523.3,63.5 L529.6,57.2 L541.8,58.9 L553.9,56.9 L566.9,51.3 L582.0,34.1 L593.3,23.4 L594.3,19.1 L597.5,10.4 L601.1,17.1 L610.2,14.6 L614.3,13.5 L619.1,16.2 L624.2,21.9 L634.4,28.6 L638.1,36.0 L640.9,34.6 L639.8,26.3 L649.8,19.7 L655.6,15.8 L662.3,21.4 L669.1,22.5 L669.3,14.3 L678.3,21.9 L685.5,14.1 L699.2,18.5 L701.5,11.5 L704.5,20.0 L712.4,12.9 L724.0,18.1 L729.7,24.6 L735.4,28.0 L741.4,31.4 L750.2,38.6 L759.3,45.4 L763.6,48.8 L767.9,48.4 L770.9,52.3 L775.4,54.3 L779.1,56.5 L784.7,56.5 L786.3,55.3 L792.3,54.7 L791.7,51.0 L794.1,46.3 L799.0,42.7 L805.9,43.4 L809.7,40.5 L815.3,41.0 L816.7,38.3 L818.3,37.2 L819.8,35.5 L823.1,33.3 L827.5,32.2 L829.2,30.4 L829.7,28.3 L831.8,25.4 L834.4,25.4 L834.6,23.1 L836.1,22.5 L836.6,19.7 L839.5,15.7 L843.8,14.2 L846.6,12.4 L850.1,10.6 L853.3,10.6 L857.2,12.3 L858.8,9.0 L860.5,8.7 L864.1,10.5 L869.2,9.8 L871.7,12.2 L879.7,12.2 L885.7,10.1 L889.9,7.1 L906.4,5.3 L944.5,3.4 L949.9,3.5 Z"/></svg><span class="mpin dim" style="left:65.1%;top:7.2%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:53.6%;top:36.6%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:12.4%;top:22.3%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:57.7%;top:39.7%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:85.8%;top:29.0%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:63.9%;top:37.2%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:6.0%;top:20.6%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:68.0%;top:42.8%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:45.3%;top:30.0%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:79.4%;top:69.9%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:72.9%;top:28.8%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:76.5%;top:57.3%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:87.5%;top:31.4%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:69.5%;top:59.4%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:58.0%;top:45.6%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:82.2%;top:28.5%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:12.9%;top:24.8%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:81.9%;top:86.4%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:17.6%;top:23.2%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:58.9%;top:26.3%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:67.6%;top:5.4%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:90.0%;top:78.0%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:87.5%;top:79.8%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:39.2%;top:39.9%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:20.9%;top:16.2%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:10.1%;top:36.4%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:61.4%;top:14.9%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:25.2%;top:34.7%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:46.6%;top:48.4%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:8.6%;top:10.2%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:34.3%;top:26.5%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:82.9%;top:16.1%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:52.8%;top:14.7%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:86.3%;top:69.6%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:26.1%;top:36.7%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:33.0%;top:22.3%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:85.3%;top:80.6%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:81.8%;top:74.0%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:95.7%;top:44.7%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:95.5%;top:36.5%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:22.0%;top:22.7%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:19.7%;top:20.4%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:84.0%;top:47.9%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:91.0%;top:78.2%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:75.0%;top:47.8%" data-city="Santa Catarina"><i></i></span><span class="mpin dim" style="left:72.5%;top:17.0%" data-city="Santa Catarina"><i></i></span><span class="mpin" style="left:91.0%;top:10.1%" data-city="Joinville"><i></i></span><span class="mpin" style="left:87.0%;top:15.4%" data-city="Jaraguá do Sul"><i></i></span><span class="mpin" style="left:85.0%;top:23.1%" data-city="Pomerode"><i></i></span><span class="mpin" style="left:83.4%;top:25.4%" data-city="Timbó"><i></i></span><span class="mpin" style="left:84.1%;top:27.8%" data-city="Indaial"><i></i></span><span class="mpin hub" style="left:87.0%;top:28.4%" data-city="Blumenau"><i></i></span><span class="mpin" style="left:89.0%;top:28.7%" data-city="Gaspar"><i></i></span><span class="mpin" style="left:94.5%;top:27.8%" data-city="Itajaí"><i></i></span><span class="mpin" style="left:95.0%;top:30.5%" data-city="Balneário Camboriú"><i></i></span><span class="mpin" style="left:89.8%;top:33.7%" data-city="Brusque"><i></i></span><span class="mpin" style="left:76.6%;top:36.9%" data-city="Rio do Sul"><i></i></span><span class="mpin" style="left:64.0%;top:54.9%" data-city="Lages"><i></i></span><span class="mlabel" style="left:91.0%;top:16.1%">Joinville</span><span class="mlabel" style="left:87.0%;top:34.4%">Blumenau</span><span class="mlabel" style="left:94.5%;top:33.8%">Itajaí</span><span class="mlabel" style="left:64.0%;top:60.9%">Lages</span></div>
+        <div class="map-side">
+          <div class="map-count"><b id="mapCount">0</b><span>documentos hoje em SC</span></div>
+          <div class="map-live" id="mapLive"><span class="ml-ph">Aguardando o próximo documento...</span></div>
+          <div class="map-foot">Toda a Santa Catarina · 100% digital</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dores" class="pain">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot" style="background:#E5544B"></span> A real do dia a dia</div>
+      <h2>Onde mais dói na sua loja?</h2>
+      <p>Se já rolou alguma dessas na sua loja, toca e veja como a gente resolve na hora.</p>
+    </div>
+    <div class="pain-ui">
+      <div class="pain-opts rv">
+        <button class="popt active" data-i="0"><span class="pic"><svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 10-8 0M4 20a8 8 0 0116 0" stroke-linecap="round"/><path d="M18 6l3 3M21 6l-3 3" stroke-linecap="round"/></svg></span>Já perdi venda esperando a papelada<span class="arrow">→</span></button>
+        <button class="popt" data-i="1"><span class="pic"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M9 3v4M15 3v4" stroke-linecap="round"/></svg></span>O cartório já travou meu repasse<span class="arrow">→</span></button>
+        <button class="popt" data-i="2"><span class="pic"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18" stroke-linecap="round"/></svg></span>Cansei de fila, trânsito e horário comercial<span class="arrow">→</span></button>
+        <button class="popt" data-i="3"><span class="pic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg></span>Débito apareceu depois e travou o negócio<span class="arrow">→</span></button>
+      </div>
+      <div class="pain-ans rv d1" id="pain-ans">
+        <div class="lab" id="pa-lab">Como a União CERT resolve</div>
+        <h3 id="pa-h">Cliente some enquanto espera a papelada</h3>
+        <p id="pa-p">Papelada lenta é venda que escapa. Com a gente o comprador assina na hora, do celular dele, e você segura o negócio ainda quente.</p>
+        <div class="sol"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="pa-sol">Assinatura na hora, sem tirar o cliente da loja</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat rv"><div class="num cy" data-pre="+" data-to="800">0</div><div class="lbl">Lojas parceiras</div></div>
+    <div class="stat rv d1"><div class="num" data-pre="+" data-to="50" data-suf=" mil">0</div><div class="lbl">Documentos assinados</div></div>
+    <div class="stat rv d2"><div class="num" data-to="100" data-suf="%">0</div><div class="lbl">Digital, sem papel</div></div>
+    <div class="stat rv d3"><div class="num cy" data-to="0" data-txt="0">0</div><div class="lbl">Idas ao cartório</div></div>
+  </div>
+</div>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="calc rv">
+      <div class="calc-grid">
+        <div>
+          <div class="sec-tag"><span class="dot"></span> Faz a conta</div>
+          <h2>Quanto a burocracia <span>custa</span> por mês?</h2>
+          <p class="cd">Arrasta e veja o tanto de tempo e viagem ao cartório que você deixa de perder indo pro digital.</p>
+          <div class="slider-box">
+            <label>Carros documentados por mês <span class="big" id="carVal">30</span></label>
+            <input type="range" id="carRange" min="5" max="200" value="30" step="5">
+          </div>
+          <div class="calc-note">Estimativa com base em cerca de 2h por documento no fluxo presencial. Ajuste real conversando com a gente.</div>
+        </div>
+        <div class="calc-out">
+          <div class="co"><div class="cv" id="o1">30</div><div class="ct"><b>idas ao cartório</b>que você deixa de fazer por mês</div></div>
+          <div class="co"><div class="cv" id="o2">60h</div><div class="ct"><b>de tempo livre</b>pra vender em vez de rodar</div></div>
+          <div class="co"><div class="cv" id="o3">7</div><div class="ct"><b>dias úteis</b>a mais de carro girando</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="sec-tag"><span class="dot"></span> O que fazemos</div>
+      <h2>A documentação completa do carro que você vende.</h2>
+      <p>Você cuida da venda. A gente cuida de todos esses documentos, do início ao fim.</p>
+    </div>
+    <div class="grid">
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 3h8l4 4v14H4V3z" stroke-linejoin="round"/><path d="M8 12h8M8 16h5" stroke-linecap="round"/></svg></div><h3>Procuração digital</h3><p>Compra e venda gerada e assinada eletronicamente, pronta em minutos.</p></div>
+      <div class="card rv d1"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h10v2M9 15h6" stroke-linecap="round"/></svg></div><h3>Intenção de venda (ATPV-e)</h3><p>A ATPV-e, a intenção de venda eletrônica, autoriza a transferência do veículo, validada junto ao DETRAN.</p></div>
+      <div class="card rv d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 17l4-4 3 3 5-6 4 4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16" stroke-linecap="round"/></svg></div><h3>Licenciamento</h3><p>Licenciamento anual em dia, sem enfrentar o sistema do DETRAN.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5" stroke-linecap="round"/></svg></div><h3>Débitos e gravame</h3><p>IPVA, multas, licenciamento e gravame consultados antes de fechar.</p></div>
+      <div class="card rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M12 2v3M12 19v3M5 12H2M22 12h-3" stroke-linecap="round"/></svg></div><h3>Termo de consentimento</h3><p>Assinatura por selfie, geolocalização e comprovação, com valor legal.</p></div>
+      <div class="card rv d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke-linecap="round"/></svg></div><h3>2ª via de CRLV-e</h3><p>Documento do veículo emitido na hora, pronto pra circular.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Comunicado de venda</h3><p>Fazemos o comunicado de venda pra blindar o vendedor: nada de multa nem indicação de condutor no seu nome depois de vender.</p></div>
+      <div class="card rv d1"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5" stroke-linecap="round"/><path d="M9 11h4M11 9v4" stroke-linecap="round"/></svg></div><h3>RENAJUD e restrições</h3><p>Consulta de RENAJUD, certidão de execução, gravame e demais restrições, pra fechar negócio sem surpresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="veic">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot"></span> Todo tipo de veículo</div>
+      <h2>Carro, moto, caminhão ou frota. É com a gente.</h2>
+    </div>
+    <div class="veic-grid">
+      <div class="vitem rv"><svg viewBox="0 0 24 24"><path d="M3 13l2-5h14l2 5v5h-3M3 18v-5h18" stroke-linejoin="round"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg><b>Carros</b></div>
+      <div class="vitem rv d1"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8 17h5l3-6h3M6 11h6l2 3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Motos</b></div>
+      <div class="vitem rv d2"><svg viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h5l3 3v3h-8" stroke-linejoin="round"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><b>Caminhões</b></div>
+      <div class="vitem rv d2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="6" height="6" rx="1"/><rect x="15" y="5" width="6" height="6" rx="1"/><rect x="9" y="13" width="6" height="6" rx="1"/></svg><b>Frotas</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="porque" style="background:var(--soft2)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot"></span> Por que a gente</div>
+      <h2>Mais que despachante: o parceiro que faz a loja girar.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why rv"><div class="k">01</div><h3>Agilidade que fecha venda</h3><p>Documento em minutos. Enquanto o cartório marca hora, seu negócio já fechou.</p></div>
+      <div class="why rv d1"><div class="k">02</div><h3>Cliente não sai do lugar</h3><p>Ele assina do celular, de casa ou da loja. Você não perde o comprador na burocracia.</p></div>
+      <div class="why rv d2"><div class="k">03</div><h3>Validade jurídica</h3><p>Assinatura ICP-Brasil, com selfie, geolocalização e comprovação em cada documento.</p></div>
+      <div class="why rv"><div class="k">04</div><h3>Integração com todos os DETRANs</h3><p>Somos integrados aos DETRANs de todos os estados. Débito, gravame e dossiê direto na fonte, em todo o Brasil.</p></div>
+      <div class="why rv d1"><div class="k">05</div><h3>Feito pra volume</h3><p>Estrutura pronta pra revenda e repassador que giram muito carro por mês.</p></div>
+      <div class="why rv d2"><div class="k">06</div><h3>Atendimento no mesmo dia</h3><p>Gente de verdade no WhatsApp resolvendo rápido quando você precisa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="grupo" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot"></span> Um grupo só</div>
+      <h2>União CERT, UniCar e UniController: a mesma casa.</h2>
+      <p>Duas empresas de documentação e uma plataforma de tecnologia, com o mesmo time e o mesmo padrão.</p>
+    </div>
+    <div class="brands">
+      <div class="bcard rv">
+        <div class="tag">Documentação · Empresa</div>
+        <div class="bmark"><img src="img/logo.png" alt="União CERT"><span class="txt">UNIÃO<b>CERT</b></span></div>
+        <p>Procurações e documentos digitais de veículos, com assinatura eletrônica e validade jurídica.</p>
+      </div>
+      <div class="bcard unicar rv d1">
+        <div class="tag">Repasses · Empresa</div>
+        <div class="bmark"><img src="img/unicar.png" alt="UniCar"><span class="txt">UNI<b class="lime">CAR</b></span></div>
+        <p>Documentação e repasses para lojas e revendas, na mesma estrutura e agilidade do grupo.</p>
+      </div>
+      <div class="bcard rv d2">
+        <div class="tag">Tecnologia · Plataforma</div>
+        <div class="bmark"><span class="badge-diamond"><span class="dmd"></span></span><span class="txt">UNI<b>CONTROLLER</b></span></div>
+        <p>A plataforma que automatiza documentos, assinaturas e integrações, movendo as duas empresas.</p>
+      </div>
+    </div>
+    <div class="grupo-note rv">
+      <span class="stat-pill"><span class="dmd"></span> +800 lojas parceiras</span>
+      <span>de Blumenau a Joinville, Jaraguá, Itajaí e Lages, <b>confiando na gente todo dia</b>.</span>
+    </div>
+  </div>
+</section>
+
+<section id="lojas" class="lojas">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot"></span> Lojas parceiras</div>
+      <h2>Algumas das +800 lojas que já giram com a gente.</h2>
+    </div>
+  </div>
+  <div class="wrap"><div class="logo-wall rv"><div class="logo-tile has-logo" title="ANTUNES" style="background:#000000"><img src="logos/antunes.png" loading="lazy" decoding="async" alt="ANTUNES"></div><div class="logo-tile has-logo" title="AUTO TIBA" style="background:#0e0e0e"><img src="logos/autotiba.png" loading="lazy" decoding="async" alt="AUTO TIBA"></div><div class="logo-tile has-logo" title="AUTO VENDAS RÁPIDA 401" style="background:#020f6b"><img src="logos/auto_vendas.png" loading="lazy" decoding="async" alt="AUTO VENDAS RÁPIDA 401"></div><div class="logo-tile has-logo" title="BLUMENAU MULTI" style="background:#363634"><img src="logos/blumenau.png" loading="lazy" decoding="async" alt="BLUMENAU MULTI"></div><div class="logo-tile has-logo" title="JEAN ZIMMERMANN" style="background:#0d0d0d"><img src="logos/jean_zimmermann.png" loading="lazy" decoding="async" alt="JEAN ZIMMERMANN"></div><div class="logo-tile has-logo" title="JUCCAR JOINVILLE" style="background:#ffffff"><img src="logos/juccar.png" loading="lazy" decoding="async" alt="JUCCAR JOINVILLE"></div><div class="logo-tile has-logo" title="MARLON MOTOS" style="background:#000000"><img src="logos/marlon.png" loading="lazy" decoding="async" alt="MARLON MOTOS"></div><div class="logo-tile has-logo" title="POTENCIAL JARAGUÁ" style="background:#0e0e0e"><img src="logos/potencial.png" loading="lazy" decoding="async" alt="POTENCIAL JARAGUÁ"></div><div class="logo-tile has-logo" title="RIC AUTO" style="background:#ffffff"><img src="logos/ric_auto.png" loading="lazy" decoding="async" alt="RIC AUTO"></div><div class="logo-tile has-logo" title="RIVIERA MOTOS" style="background:#0e0e0e"><img src="logos/riviera.png" loading="lazy" decoding="async" alt="RIVIERA MOTOS"></div><div class="logo-tile has-logo" title="SANTA HELENA" style="background:#000000"><img src="logos/santa_helena.png" loading="lazy" decoding="async" alt="SANTA HELENA"></div><div class="logo-tile has-logo" title="STRINCAR" style="background:#0d0d0d"><img src="logos/strincar.png" loading="lazy" decoding="async" alt="STRINCAR"></div><div class="logo-tile has-logo" title="VAAPTY" style="background:#48196a"><img src="logos/vaapty.png" loading="lazy" decoding="async" alt="VAAPTY"></div><div class="logo-tile has-logo" title="AUTHENTICA MULTIMARCAS" style="background:#ffffff"><img src="logos/authentica.png" loading="lazy" decoding="async" alt="AUTHENTICA MULTIMARCAS"></div><div class="logo-tile has-logo" title="ZIMMERMANN VEÍCULOS" style="background:#ffffff"><img src="logos/zimmermann_diego.png" loading="lazy" decoding="async" alt="ZIMMERMANN VEÍCULOS"></div><div class="logo-tile has-logo" title="CLAUDIO CAMIONETAS" style="background:#ffffff"><img src="logos/claudio.png" loading="lazy" decoding="async" alt="CLAUDIO CAMIONETAS"></div><div class="logo-tile has-logo" title="VELOCER MOTORCYCLE" style="background:#141414"><img src="logos/velocer.png" loading="lazy" decoding="async" alt="VELOCER MOTORCYCLE"></div><div class="logo-tile has-logo" title="SELLER MULTIMARCAS" style="background:#7c1f31"><img src="logos/seller.png" loading="lazy" decoding="async" alt="SELLER MULTIMARCAS"></div><div class="logo-tile has-logo" title="MOTOR HAUS MOTOS" style="background:#0e0e0e"><img src="logos/motorhaus.png" loading="lazy" decoding="async" alt="MOTOR HAUS MOTOS"></div><div class="logo-tile has-logo" title="LUCAR MULTIMARCAS" style="background:#0e0e0e"><img src="logos/lucar.png" loading="lazy" decoding="async" alt="LUCAR MULTIMARCAS"></div><div class="logo-tile has-logo" title="PADDOCK MOTORS" style="background:#090961"><img src="logos/paddock.png" loading="lazy" decoding="async" alt="PADDOCK MOTORS"></div><div class="logo-tile has-logo" title="AUTONORTE VEÍCULOS" style="background:#0c1165"><img src="logos/autonorte.png" loading="lazy" decoding="async" alt="AUTONORTE VEÍCULOS"></div><div class="logo-tile has-logo" title="AYRTON MOTOS" style="background:#ffffff"><img src="logos/ayrton.png" loading="lazy" decoding="async" alt="AYRTON MOTOS"></div><div class="logo-tile has-logo" title="PAULINHO AUTOMÓVEIS" style="background:#0d0d0d"><img src="logos/paulinho.png" loading="lazy" decoding="async" alt="PAULINHO AUTOMÓVEIS"></div><div class="logo-tile has-logo" title="SC AUTO MULTIMARCAS" style="background:#ffffff"><img src="logos/scauto.png" loading="lazy" decoding="async" alt="SC AUTO MULTIMARCAS"></div><div class="logo-tile has-logo" title="G29 GARAGE" style="background:#000000"><img src="logos/g29.png" loading="lazy" decoding="async" alt="G29 GARAGE"></div><div class="logo-tile has-logo" title="JERRY VEÍCULOS" style="background:#090813"><img src="logos/jerry.png" loading="lazy" decoding="async" alt="JERRY VEÍCULOS"></div><div class="logo-tile has-logo" title="MONTANARI MULTIMARCAS" style="background:#002700"><img src="logos/montanari.png" loading="lazy" decoding="async" alt="MONTANARI MULTIMARCAS"></div><div class="logo-tile has-logo" title="BRYCH MOTOS E VEÍCULOS" style="background:#0c0c0c"><img src="logos/brych.png" loading="lazy" decoding="async" alt="BRYCH MOTOS E VEÍCULOS"></div><div class="logo-tile has-logo" title="FONTE VEÍCULOS" style="background:#ffffff"><img src="logos/fonte.png" loading="lazy" decoding="async" alt="FONTE VEÍCULOS"></div></div></div>
+  <div class="wrap" style="margin-top:40px">
+    <div class="cities-wrap rv"><span class="citychip"><span class="cd2"></span>Blumenau</span><span class="citychip"><span class="cd2"></span>Joinville</span><span class="citychip"><span class="cd2"></span>Jaraguá do Sul</span><span class="citychip"><span class="cd2"></span>Itajaí</span><span class="citychip"><span class="cd2"></span>Lages</span><span class="citychip"><span class="cd2"></span>Timbó</span><span class="citychip"><span class="cd2"></span>Pomerode</span><span class="citychip"><span class="cd2"></span>Gaspar</span><span class="citychip"><span class="cd2"></span>Brusque</span><span class="citychip"><span class="cd2"></span>Rio do Sul</span><span class="citychip"><span class="cd2"></span>Indaial</span><span class="citychip"><span class="cd2"></span>Balneário Camboriú</span></div>
+    <p class="cities-note rv">e muitas outras. <b>Onde tiver carro pra documentar, a gente resolve.</b></p>
+  </div>
+</section>
+
+<section class="tech">
+  <div class="wrap uc">
+    <div class="uc-glow"></div>
+    <div class="uc-grid">
+      <div class="rv">
+        <div class="sec-tag"><span class="dot" style="background:var(--cyan)"></span> Movido pela plataforma</div>
+        <h2>Tecnologia de banco, pra papelada do <span>seu pátio</span>.</h2>
+        <p>Toda a operação roda sobre a UniController, que automatiza documentos, assinaturas e integrações com os órgãos, com segurança de ponta a ponta.</p>
+        <a href="#" id="uc-link" class="btn btn-primary">Conhecer a UniController
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="uc-feats rv d1">
+        <div class="uc-feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z" stroke-linejoin="round"/></svg><div><b>Assinatura com validade jurídica</b><small>Padrão PAdES e certificados ICP-Brasil sob custódia criptografada.</small></div></div>
+        <div class="uc-feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg><div><b>Integrado aos DETRANs de todos os estados</b><small>Consulta de débitos, dossiê e importação de dados em qualquer estado do Brasil.</small></div></div>
+        <div class="uc-feat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg><div><b>Tudo em tempo real</b><small>Acompanhe cada etapa do documento pelo painel, de qualquer lugar.</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="sec-tag" style="justify-content:center"><span class="dot"></span> Dúvidas</div>
+      <h2>O que todo lojista pergunta.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq rv"><summary>Precisa mesmo ir ao cartório? <span class="plus"></span></summary><div class="ans">Não. O documento é assinado eletronicamente pelo celular, com validade jurídica. Você e o cliente resolvem tudo sem sair do lugar.</div></details>
+      <details class="faq rv"><summary>A assinatura digital tem validade? <span class="plus"></span></summary><div class="ans">Tem. É assinatura eletrônica no padrão ICP-Brasil, com selfie, geolocalização e comprovação, o que dá valor legal ao documento.</div></details>
+      <details class="faq rv"><summary>Precisa instalar algum app? <span class="plus"></span></summary><div class="ans">Não. O cliente abre um link no navegador do celular, tira a selfie e assina. Simples e em poucos minutos.</div></details>
+      <details class="faq rv"><summary>Dá conta do meu volume de repasse? <span class="plus"></span></summary><div class="ans">Sim. A estrutura é feita pra lojas e repassadores que giram muitos carros por mês, cada documento com sua comprovação.</div></details>
+      <details class="faq rv"><summary>Atende só Blumenau? <span class="plus"></span></summary><div class="ans">Não. Atendemos Blumenau e região, com lojas parceiras em Joinville, Jaraguá, Itajaí e Lages. Como é digital, atende toda SC.</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="final">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Bora fazer seu pátio girar mais rápido?</h2>
+      <p>Fala com a União CERT e resolva a documentação do seu repasse sem tirar o cliente da loja.</p>
+      <div class="cta-row">
+        <a href="https://instagram.com/uniaocert" target="_blank" rel="noopener" class="btn btn-white">Chamar no Instagram</a>
+        <a href="#" id="final-sistema" class="btn btn-dark">Acessar o sistema</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="img/logo.png" alt="União CERT">
+        <p>União CERT e UniCar, documentos digitais de veículos com validade jurídica. Movido pela plataforma UniController.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Serviços</h4>
+        <a href="#servicos">Procuração digital</a>
+        <a href="#servicos">ATPV-e (intenção de venda)</a>
+        <a href="#servicos">Comunicado de venda</a>
+        <a href="#servicos">Licenciamento</a>
+        <a href="#servicos">Débitos e gravame</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contato</h4>
+        <a href="https://instagram.com/uniaocert" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @uniaocert</a>
+        <a href="mailto:contato@uniaocert.com.br"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6" stroke-linecap="round"/></svg> contato@uniaocert.com.br</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.5"/></svg> Blumenau e região, SC</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 União CERT · UniCar — Documentos Digitais</span>
+      <span>powered by UniController</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var SISTEMA_URL = "https://uniprocuracoes-production.up.railway.app";
+  var UNICONTROLLER_URL = "https://unicontroller.com.br";
+  var fs=document.getElementById("final-sistema"); if(fs) fs.href=SISTEMA_URL;
+  var uc=document.getElementById("uc-link"); if(uc) uc.href=UNICONTROLLER_URL;
+
+  var PAINS=[
+    {h:"Cliente some enquanto espera a papelada",p:"Papelada lenta é venda que escapa. Com a gente o comprador assina na hora, do celular dele, e você segura o negócio ainda quente.",s:"Assinatura na hora, sem tirar o cliente da loja"},
+    {h:"Cartório trava e atrasa o repasse",p:"Enquanto o cartório abre agenda, seu carro fica parado. No digital o documento sai em minutos e o repasse anda.",s:"Documento em minutos, repasse sem gargalo"},
+    {h:"Trânsito, fila e horário comercial",p:"Nada de perder a manhã no cartório. Resolve de onde estiver, a qualquer hora, sem sair da loja.",s:"100% remoto, a qualquer hora do dia"},
+    {h:"Débito e gravame aparecendo depois",p:"Surpresa em débito trava negócio fechado. A gente consulta DETRAN/SC antes, pra você fechar sem susto.",s:"Consulta DETRAN/SC antes de bater o martelo"}
+  ];
+  var opts=document.querySelectorAll(".popt"), ans=document.getElementById("pain-ans");
+  var paH=document.getElementById("pa-h"),paP=document.getElementById("pa-p"),paS=document.getElementById("pa-sol");
+  opts.forEach(function(o){o.addEventListener("click",function(){
+    opts.forEach(function(x){x.classList.remove("active")}); o.classList.add("active");
+    var d=PAINS[+o.dataset.i]; paH.textContent=d.h; paP.textContent=d.p; paS.textContent=d.s;
+    ans.classList.remove("flash"); void ans.offsetWidth; ans.classList.add("flash");
+  });});
+
+  var HRS_PER_DOC=2;
+  var r=document.getElementById("carRange"),cv=document.getElementById("carVal");
+  var o1=document.getElementById("o1"),o2=document.getElementById("o2"),o3=document.getElementById("o3");
+  function calc(){var v=+r.value;cv.textContent=v;var pct=(v-r.min)/(r.max-r.min)*100;r.style.setProperty("--pct",pct+"%");o1.textContent=v;var h=v*HRS_PER_DOC;o2.textContent=h+"h";o3.textContent=Math.max(1,Math.round(h/8));}
+  if(r){r.addEventListener("input",calc);calc();}
+
+  function countUp(el){
+    var to=parseFloat(el.getAttribute("data-to"))||0, suf=el.getAttribute("data-suf")||"", pre=el.getAttribute("data-pre")||"", txt=el.getAttribute("data-txt");
+    if(txt!==null){el.textContent=pre+txt+suf;return;}
+    var start=null,dur=1600;
+    function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var val=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=pre+val+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");var n=e.target.querySelector?e.target.querySelector(".num"):null;if(n&&!n.dataset.done){n.dataset.done=1;countUp(n);}io.unobserve(e.target);}});},{threshold:.14});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el);});
+  // failsafe: garante que nada fique invisível se o observer não disparar
+  setTimeout(function(){document.querySelectorAll(".rv:not(.in)").forEach(function(e){e.classList.add("in");var n=e.querySelector&&e.querySelector(".num");if(n&&!n.dataset.done){n.dataset.done=1;countUp(n);}});},1500);
+  // rolagem suave e confiável pros links de âncora (menu + botões)
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click",function(ev){
+      var id=a.getAttribute("href"); if(!id||id.length<2) return;
+      var t=document.querySelector(id); if(!t) return;
+      ev.preventDefault();
+      var y=t.getBoundingClientRect().top+window.pageYOffset-76;
+      window.scrollTo({top:y<0?0:y,behavior:"smooth"});
+    });
+  });
+
+  // mapa SC: pinos acendendo + contador ao vivo
+  (function(){
+    var canvas=document.getElementById("mapCanvas"); if(!canvas) return;
+    var live=document.getElementById("mapLive"), cnt=document.getElementById("mapCount");
+    var docs=["Procuração assinada","ATPV-e emitida","Comunicado de venda","Licenciamento processado","Débitos consultados","RENAJUD verificado","2ª via de CRLV-e"];
+    var n=0, started=false;
+    function pins(){return [].slice.call(canvas.querySelectorAll(".mpin"));}
+    function flash(){
+      var ps=pins(); var p=ps[Math.floor(Math.random()*ps.length)];
+      p.classList.remove("flash"); void p.offsetWidth; p.classList.add("flash");
+      setTimeout(function(){p.classList.remove("flash");},1000);
+      var city=p.getAttribute("data-city"); var doc=docs[Math.floor(Math.random()*docs.length)];
+      live.innerHTML='<span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>'+doc+'</b><small>'+city+' \u00b7 agora</small></div>';
+      n++; cnt.textContent=n;
+    }
+    function countTo(to,then){var st=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/1200,1);cnt.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);else then();}requestAnimationFrame(step);}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;countTo(147,function(){n=147;flash();setInterval(flash,1800);});}});},{threshold:.25});
+    io.observe(document.getElementById("operacao"));
+  })();
+</script>
+</body>
+</html>
